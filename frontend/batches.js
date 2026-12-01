@@ -54,7 +54,7 @@ async function loadBatches() {
             try {
 
                 const productResponse = await fetch(
-                    `${API_BASE_URL}/products/${productId}`,
+                    `${API_BASE_URL}/products/${batch.product_id}`,
                     {
                         headers: AUTH_HEADERS
                     }
@@ -280,12 +280,10 @@ async function viewTraceability(batchId) {
 }
 
 
-document
-    .getElementById("refreshBtn")
-    .addEventListener(
-        "click",
-        loadBatches
-    );
-
-
-loadBatches();
+document.addEventListener("DOMContentLoaded", () => {
+    const refreshBtn = document.getElementById("refreshBtn");
+    if (refreshBtn) {
+        refreshBtn.addEventListener("click", loadBatches);
+    }
+    loadBatches();
+});

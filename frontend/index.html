@@ -13,164 +13,242 @@
     <script>
         requireAuth();
     </script>
-    <header class="topbar">
-        <div>
-            <h1>ChemiCo</h1>
-            <p>Chemical Manufacturing & Inventory Management</p>
-        </div>
 
-        <div class="status">
-            <span class="status-dot"></span>
-            System Online
-        </div>
-    </header>
+    <div class="app-shell">
 
-    <nav class="navbar">
-
-        <a href="/frontend/">Dashboard</a>
-
-        <a href="/frontend/inventory.html">
-            Raw Materials
-        </a>
-
-        <a href="/frontend/products.html">
-            Products
-        </a>
-
-        <a href="/frontend/batches.html">
-            Production Batches
-        </a>
-
-        <button
-            class="logout-button"
-            onclick="logout()"
-        >
-            Logout
-        </button>
-
-    </nav>
-
-    <main class="container">
-
-        <section class="page-heading">
+        <aside class="sidebar">
             <div>
-                <h2>Manufacturing Dashboard</h2>
-                <p>Production, inventory and quality overview</p>
-            </div>
-
-            <button id="refreshBtn">Refresh</button>
-        </section>
-
-        <section class="cards">
-
-            <div class="card">
-                <span class="card-label">Raw Materials</span>
-                <strong id="totalRawMaterials">-</strong>
-            </div>
-
-            <div class="card">
-                <span class="card-label">Low Stock</span>
-                <strong id="lowStockMaterials">-</strong>
-            </div>
-
-            <div class="card">
-                <span class="card-label">Products</span>
-                <strong id="totalProducts">-</strong>
-            </div>
-
-            <div class="card">
-                <span class="card-label">Total Batches</span>
-                <strong id="totalBatches">-</strong>
-            </div>
-
-            <div class="card">
-                <span class="card-label">QC Pending</span>
-                <strong id="qcPendingBatches">-</strong>
-            </div>
-
-            <div class="card">
-                <span class="card-label">Finished Stock</span>
-                <strong id="finishedStock">-</strong>
-                <small>kg</small>
-            </div>
-
-        </section>
-
-        <section class="content-grid">
-
-            <div class="panel">
-                <div class="panel-header">
-                    <h3>Production Status</h3>
+                <div class="brand">
+                    <h1>
+                        <span class="brand-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M9 3h6M10 3v6.5L4.5 19A1.5 1.5 0 0 0 5.8 21h12.4a1.5 1.5 0 0 0 1.3-2L14 9.5V3"/>
+                            </svg>
+                        </span>
+                        ChemiCo
+                    </h1>
+                    <p>Chemical Manufacturing & Inventory</p>
                 </div>
 
-                <div class="status-row">
-                    <span>Planned</span>
-                    <strong id="plannedBatches">-</strong>
-                </div>
+                <nav class="navbar">
+                    <a href="/frontend/" class="active">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                        Dashboard
+                    </a>
 
-                <div class="status-row">
-                    <span>In Progress</span>
-                    <strong id="inProgressBatches">-</strong>
-                </div>
+                    <a href="/frontend/inventory.html">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                            <line x1="12" y1="22.08" x2="12" y2="12"/>
+                        </svg>
+                        Raw Materials
+                    </a>
 
-                <div class="status-row">
-                    <span>QC Pending</span>
-                    <strong id="qcPendingStatus">-</strong>
-                </div>
+                    <a href="/frontend/products.html">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                        </svg>
+                        Products
+                    </a>
 
-                <div class="status-row">
-                    <span>Completed</span>
-                    <strong id="completedBatches">-</strong>
-                </div>
-
-                <div class="status-row">
-                    <span>QC Failed</span>
-                    <strong id="qcFailedBatches">-</strong>
-                </div>
+                    <a href="/frontend/batches.html">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                        </svg>
+                        Production Batches
+                    </a>
+                </nav>
             </div>
 
-            <div class="panel">
-                <div class="panel-header">
-                    <h3>Quick Actions</h3>
-                </div>
-
-                <button
-                    class="action-button"
-                    onclick="window.location.href='/frontend/inventory.html'">
-                    View Raw Materials
-                </button>
-
-                <button
-                    class="action-button"
-                    onclick="window.location.href='/frontend/products.html'">
-                    View Products
-                </button>
-
-                <button
-                    class="action-button"
-                    onclick="window.location.href='/frontend/batches.html'">
-                    View Production Batches
-                </button>
-
-                <button class="action-button" onclick="viewLowStock()">
-                    Check Low Stock
+            <div class="sidebar-footer">
+                <button class="logout-button" onclick="logout()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                    Logout
                 </button>
             </div>
+        </aside>
 
-        </section>
+        <div class="main-wrapper">
 
-        <section class="panel">
-            <div class="panel-header">
-                <h3>System Information</h3>
-                <span id="lastUpdated">Last updated: -</span>
-            </div>
+            <header class="topbar">
+                <div class="topbar-title">
+                    <h2>Manufacturing Dashboard</h2>
+                    <p>Production, inventory and quality overview</p>
+                </div>
 
-            <div id="message" class="message">
-                Loading dashboard...
-            </div>
-        </section>
+                <div class="topbar-actions">
+                    <div class="status">
+                        <span class="status-dot"></span>
+                        System Online
+                    </div>
+                    <button id="refreshBtn">Refresh</button>
+                </div>
+            </header>
 
-    </main>
+            <main class="container">
+
+                <section class="cards">
+
+                    <div class="card">
+                        <span class="card-label">Raw Materials</span>
+                        <div class="card-value-row">
+                            <strong id="totalRawMaterials">-</strong>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-label">Low Stock</span>
+                        <div class="card-value-row">
+                            <strong id="lowStockMaterials">-</strong>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-label">Products</span>
+                        <div class="card-value-row">
+                            <strong id="totalProducts">-</strong>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-label">Total Batches</span>
+                        <div class="card-value-row">
+                            <strong id="totalBatches">-</strong>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-label">QC Pending</span>
+                        <div class="card-value-row">
+                            <strong id="qcPendingBatches">-</strong>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-label">Finished Stock</span>
+                        <div class="card-value-row">
+                            <strong id="finishedStock">-</strong>
+                            <small>kg</small>
+                        </div>
+                    </div>
+
+                </section>
+
+                <section class="content-grid">
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>Production Status</h3>
+                            <span>Live Pipeline</span>
+                        </div>
+
+                        <div class="status-row">
+                            <span>Planned</span>
+                            <strong id="plannedBatches">-</strong>
+                        </div>
+
+                        <div class="status-row">
+                            <span>In Progress</span>
+                            <strong id="inProgressBatches">-</strong>
+                        </div>
+
+                        <div class="status-row">
+                            <span>QC Pending</span>
+                            <strong id="qcPendingStatus">-</strong>
+                        </div>
+
+                        <div class="status-row">
+                            <span>Completed</span>
+                            <strong id="completedBatches">-</strong>
+                        </div>
+
+                        <div class="status-row">
+                            <span>QC Failed</span>
+                            <strong id="qcFailedBatches">-</strong>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>Quick Actions</h3>
+                            <span>Shortcuts</span>
+                        </div>
+
+                        <div class="quick-actions-grid">
+                            <button
+                                class="action-button"
+                                onclick="window.location.href='/frontend/inventory.html'">
+                                <span class="action-icon-box">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                    </svg>
+                                </span>
+                                View Raw Materials
+                            </button>
+
+                            <button
+                                class="action-button"
+                                onclick="window.location.href='/frontend/products.html'">
+                                <span class="action-icon-box">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="2" y="7" width="20" height="14" rx="2"/>
+                                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                                    </svg>
+                                </span>
+                                View Products
+                            </button>
+
+                            <button
+                                class="action-button"
+                                onclick="window.location.href='/frontend/batches.html'">
+                                <span class="action-icon-box">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                                    </svg>
+                                </span>
+                                View Production Batches
+                            </button>
+
+                            <button class="action-button" onclick="viewLowStock()">
+                                <span class="action-icon-box">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <line x1="12" y1="8" x2="12" y2="12"/>
+                                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                                    </svg>
+                                </span>
+                                Check Low Stock
+                            </button>
+                        </div>
+                    </div>
+
+                </section>
+
+                <section class="panel">
+                    <div class="panel-header">
+                        <h3>System Information</h3>
+                        <span id="lastUpdated">Last updated: -</span>
+                    </div>
+
+                    <div id="message" class="message">
+                        Loading dashboard...
+                    </div>
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
 
     <script src="app.js"></script>
 

@@ -125,10 +125,15 @@ function viewLowStock() {
 }
 
 
-document
-    .getElementById("refreshBtn")
-    .addEventListener("click", loadDashboard);
+document.addEventListener("DOMContentLoaded", () => {
+    const refreshBtn = document.getElementById("refreshBtn");
+    if (refreshBtn) {
+        refreshBtn.addEventListener("click", () => {
+            loadDashboard();
+            checkSystemHealth();
+        });
+    }
 
-
-loadDashboard();
-checkSystemHealth();
+    loadDashboard();
+    checkSystemHealth();
+});

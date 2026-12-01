@@ -4,9 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>ChemiCo - Login</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -14,36 +12,68 @@
 
     <div class="login-container">
 
+        <!-- Minimalistic White One-Line Chemistry Doodle Art -->
+        <svg class="chem-doodle-bg" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <g stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Continuous Molecule & Flask Line Art (Left) -->
+                <path d="M-20 210 H95 L135 140 L215 140 L255 210 L215 280 L135 280 L95 210 M215 140 L255 70 L335 70 M255 210 H345 L385 280 L345 350 H265 L235 300 M385 280 L455 280 M152 162 H200 M228 210 L200 258 M148 258 L120 210"/>
+                <!-- Erlenmeyer Flask & Bubbles (Bottom Left) -->
+                <path d="M140 530 H210 M162 530 V595 L105 710 C98 724 108 740 124 740 H226 C242 740 252 724 245 710 L188 595 V530 M122 680 C150 670 190 692 228 678"/>
+                <circle cx="175" cy="495" r="7"/>
+                <circle cx="192" cy="468" r="4"/>
+                <circle cx="164" cy="450" r="5"/>
+                <!-- Orbital Atom Rings (Top Right) -->
+                <ellipse cx="1180" cy="190" rx="115" ry="42" transform="rotate(-28 1180 190)"/>
+                <ellipse cx="1180" cy="190" rx="115" ry="42" transform="rotate(32 1180 190)"/>
+                <ellipse cx="1180" cy="190" rx="115" ry="42" transform="rotate(90 1180 190)"/>
+                <circle cx="1180" cy="190" r="10"/>
+                <!-- Beaker, Test Tube & Benzene Chain (Bottom Right) -->
+                <path d="M1060 620 L1080 635 V760 C1080 774 1091 785 1105 785 H1195 C1209 785 1220 774 1220 760 V620 H1060 M1080 705 H1220 M1105 660 H1125 M1105 682 H1118 M1105 728 H1125 M1105 750 H1118"/>
+                <path d="M1275 560 H1315 M1283 560 V735 C1283 746 1291 755 1302 755 C1313 755 1321 746 1321 735 V560 M1283 665 H1321"/>
+                <path d="M950 470 L995 445 L1040 470 V520 L995 545 L950 520 Z M1040 470 L1085 445 L1130 470"/>
+                <circle cx="1302" cy="525" r="5"/>
+                <circle cx="1290" cy="498" r="3.5"/>
+            </g>
+        </svg>
+
         <div class="login-card">
 
-            <h1>ChemiCo</h1>
+            <h1>Login</h1>
 
             <p class="login-subtitle">
-                Chemical Production & Inventory Management
+                ChemiCo Manufacturing & Inventory
             </p>
 
             <form id="loginForm">
 
                 <div class="form-group">
                     <label for="username">Username</label>
-
-                    <input
-                        type="text"
-                        id="username"
-                        placeholder="Enter username"
-                        required
-                    >
+                    <div class="input-wrapper">
+                        <input
+                            type="text"
+                            id="username"
+                            placeholder="Enter username"
+                            required
+                        >
+                        <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                    </div>
                 </div>
 
                 <div class="form-group">
                     <label for="password">Password</label>
-
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="Enter password"
-                        required
-                    >
+                    <div class="input-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="••••••"
+                            required
+                        >
+                        <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                        </svg>
+                    </div>
                 </div>
 
                 <button type="submit" class="login-button">
@@ -53,6 +83,11 @@
             </form>
 
             <p id="loginMessage" class="login-message"></p>
+
+            <p class="register-link">
+                Don't have an account?
+                <a href="/frontend/register.html">Register</a>
+            </p>
 
         </div>
 
