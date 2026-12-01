@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ChemiCo | Production Batches</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div>
+            <h1>ChemiCo</h1>
+            <p>Chemical Manufacturing & Inventory Management</p>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            System Online
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <a href="/frontend/">Dashboard</a>
+        <a href="/frontend/inventory.html">Raw Materials</a>
+        <a href="/frontend/products.html">Products</a>
+        <a href="/frontend/batches.html">Production Batches</a>
+    </nav>
+
+    <main class="container">
+
+        <section class="page-heading">
+            <div>
+                <h2>Production Batches</h2>
+                <p>Monitor manufacturing batches and production status</p>
+            </div>
+
+            <button id="refreshBtn">Refresh</button>
+        </section>
+
+        <section class="panel">
+
+            <div class="panel-header">
+                <h3>Production Batches</h3>
+                <span id="batchCount">Loading...</span>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Batch Number</th>
+                            <th>Product</th>
+                            <th>Planned</th>
+                            <th>Produced</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="batchTable">
+                        <tr>
+                            <td colspan="7">
+                                Loading batches...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="panel-header">
+                <h3>Batch Details</h3>
+            </div>
+
+            <div id="batchDetails">
+                Select a batch to view its traceability.
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="batches.js"></script>
+
+</body>
+</html>

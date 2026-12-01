@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ChemiCo | Raw Materials</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div>
+            <h1>ChemiCo</h1>
+            <p>Chemical Manufacturing & Inventory Management</p>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            System Online
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <a href="/frontend/">Dashboard</a>
+        <a href="/frontend/inventory.html">Raw Materials</a>
+        <a href="/frontend/products.html">Products</a>
+        <a href="/frontend/batches.html">Production Batches</a>
+    </nav>
+
+    <main class="container">
+
+        <section class="page-heading">
+            <div>
+                <h2>Raw Materials</h2>
+                <p>Monitor raw material inventory and stock levels</p>
+            </div>
+
+            <button id="refreshBtn">Refresh</button>
+        </section>
+
+        <section class="panel">
+
+            <div class="panel-header">
+                <h3>Inventory</h3>
+                <span id="materialCount">Loading...</span>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Material</th>
+                            <th>Unit</th>
+                            <th>Current Stock</th>
+                            <th>Minimum Stock</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="inventoryTable">
+                        <tr>
+                            <td colspan="6">
+                                Loading inventory...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="panel-header">
+                <h3>Low Stock Materials</h3>
+            </div>
+
+            <div id="lowStockContainer">
+                Checking stock levels...
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="inventory.js"></script>
+
+</body>
+</html>

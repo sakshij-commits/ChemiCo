@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChemiCo | Manufacturing Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="auth.js"></script>
+</head>
+
+<body>
+
+    <script>
+        requireAuth();
+    </script>
+    <header class="topbar">
+        <div>
+            <h1>ChemiCo</h1>
+            <p>Chemical Manufacturing & Inventory Management</p>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            System Online
+        </div>
+    </header>
+
+    <nav class="navbar">
+
+        <a href="/frontend/">Dashboard</a>
+
+        <a href="/frontend/inventory.html">
+            Raw Materials
+        </a>
+
+        <a href="/frontend/products.html">
+            Products
+        </a>
+
+        <a href="/frontend/batches.html">
+            Production Batches
+        </a>
+
+        <button
+            class="logout-button"
+            onclick="logout()"
+        >
+            Logout
+        </button>
+
+    </nav>
+
+    <main class="container">
+
+        <section class="page-heading">
+            <div>
+                <h2>Manufacturing Dashboard</h2>
+                <p>Production, inventory and quality overview</p>
+            </div>
+
+            <button id="refreshBtn">Refresh</button>
+        </section>
+
+        <section class="cards">
+
+            <div class="card">
+                <span class="card-label">Raw Materials</span>
+                <strong id="totalRawMaterials">-</strong>
+            </div>
+
+            <div class="card">
+                <span class="card-label">Low Stock</span>
+                <strong id="lowStockMaterials">-</strong>
+            </div>
+
+            <div class="card">
+                <span class="card-label">Products</span>
+                <strong id="totalProducts">-</strong>
+            </div>
+
+            <div class="card">
+                <span class="card-label">Total Batches</span>
+                <strong id="totalBatches">-</strong>
+            </div>
+
+            <div class="card">
+                <span class="card-label">QC Pending</span>
+                <strong id="qcPendingBatches">-</strong>
+            </div>
+
+            <div class="card">
+                <span class="card-label">Finished Stock</span>
+                <strong id="finishedStock">-</strong>
+                <small>kg</small>
+            </div>
+
+        </section>
+
+        <section class="content-grid">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Production Status</h3>
+                </div>
+
+                <div class="status-row">
+                    <span>Planned</span>
+                    <strong id="plannedBatches">-</strong>
+                </div>
+
+                <div class="status-row">
+                    <span>In Progress</span>
+                    <strong id="inProgressBatches">-</strong>
+                </div>
+
+                <div class="status-row">
+                    <span>QC Pending</span>
+                    <strong id="qcPendingStatus">-</strong>
+                </div>
+
+                <div class="status-row">
+                    <span>Completed</span>
+                    <strong id="completedBatches">-</strong>
+                </div>
+
+                <div class="status-row">
+                    <span>QC Failed</span>
+                    <strong id="qcFailedBatches">-</strong>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Quick Actions</h3>
+                </div>
+
+                <button
+                    class="action-button"
+                    onclick="window.location.href='/frontend/inventory.html'">
+                    View Raw Materials
+                </button>
+
+                <button
+                    class="action-button"
+                    onclick="window.location.href='/frontend/products.html'">
+                    View Products
+                </button>
+
+                <button
+                    class="action-button"
+                    onclick="window.location.href='/frontend/batches.html'">
+                    View Production Batches
+                </button>
+
+                <button class="action-button" onclick="viewLowStock()">
+                    Check Low Stock
+                </button>
+            </div>
+
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <h3>System Information</h3>
+                <span id="lastUpdated">Last updated: -</span>
+            </div>
+
+            <div id="message" class="message">
+                Loading dashboard...
+            </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
