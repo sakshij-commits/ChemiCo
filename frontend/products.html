@@ -85,8 +85,11 @@
                         <span class="status-dot"></span>
                         System Online
                     </div>
+
+                    <button id="addProductBtn">+ Add Product</button>
                     <button id="refreshBtn">Refresh</button>
                 </div>
+
             </header>
 
             <main class="container">
@@ -125,6 +128,75 @@
                     </div>
 
                 </section>
+
+                <!-- Add Product Modal -->
+                <div id="addProductModal" class="modal-overlay">
+                    <div class="modal-card">
+                        <div class="modal-header">
+                            <div>
+                                <h3>Add Product</h3>
+                                <p>Create a finished product master record.</p>
+                            </div>
+
+                            <button type="button" id="closeProductModal" class="modal-close">
+                                &times;
+                            </button>
+                        </div>
+
+                        <form id="addProductForm">
+
+                            <div class="form-field">
+                                <label for="productName">Product Name</label>
+                                <input
+                                    type="text"
+                                    id="productName"
+                                    placeholder="e.g. Floor Cleaner"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-field">
+                                <label for="productCode">Product Code</label>
+                                <input
+                                    type="text"
+                                    id="productCode"
+                                    placeholder="e.g. FG-002"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-field">
+                                <label for="productUnit">Unit</label>
+                                <input
+                                    type="text"
+                                    id="productUnit"
+                                    placeholder="e.g. kg"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-field">
+                                <label for="productDescription">Description</label>
+                                <textarea
+                                    id="productDescription"
+                                    placeholder="Optional product description"
+                                    rows="3"
+                                ></textarea>
+                            </div>
+
+                            <div class="modal-footer">
+                                <button type="button" id="cancelProductBtn">
+                                    Cancel
+                                </button>
+
+                                <button type="submit">
+                                    Create Product
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
 
             </main>
 

@@ -85,9 +85,243 @@
                         <span class="status-dot"></span>
                         System Online
                     </div>
+
+                    <button id="addBatchBtn">+ Create Batch</button>
                     <button id="refreshBtn">Refresh</button>
                 </div>
             </header>
+
+
+            <!-- ================= CREATE BATCH MODAL ================= -->
+
+            <div id="createBatchModal" class="modal-overlay">
+                <div class="modal-card">
+
+                    <div class="modal-header">
+                        <div>
+                            <h3>Create Production Batch</h3>
+                            <p>Create a new manufacturing batch from an active recipe.</p>
+                        </div>
+
+                        <button type="button" id="closeBatchModal" class="modal-close">
+                            &times;
+                        </button>
+                    </div>
+
+                    <form id="createBatchForm">
+
+                        <div class="form-field">
+                            <label for="batchNumber">Batch Number</label>
+                            <input
+                                type="text"
+                                id="batchNumber"
+                                placeholder="e.g. BATCH-2026-006"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="batchProduct">Product</label>
+                            <select id="batchProduct" required>
+                                <option value="">Select Product</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="batchRecipe">Recipe</label>
+                            <select id="batchRecipe" required>
+                                <option value="">Select Recipe</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="plannedQuantity">Planned Quantity</label>
+                            <input
+                                type="number"
+                                id="plannedQuantity"
+                                min="0.01"
+                                step="0.01"
+                                placeholder="e.g. 100"
+                                required
+                            >
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" id="cancelBatchBtn">
+                                Cancel
+                            </button>
+
+                            <button type="submit">
+                                Create Batch
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+
+            <!-- ================= QC REPORT MODAL ================= -->
+
+            <div id="qcModal" class="modal-overlay">
+                <div class="modal-card">
+
+                    <div class="modal-header">
+                        <div>
+                            <h3>Quality Control Report</h3>
+                            <p>Record the quality test result for this production batch.</p>
+                        </div>
+
+                        <button type="button" id="closeQcModal" class="modal-close">
+                            &times;
+                        </button>
+                    </div>
+
+                    <form id="qcForm">
+
+                        <div class="form-field">
+                            <label for="qcTestName">Test Name</label>
+                            <input
+                                type="text"
+                                id="qcTestName"
+                                placeholder="e.g. Appearance Test"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="qcParameter">Parameter</label>
+                            <input
+                                type="text"
+                                id="qcParameter"
+                                placeholder="e.g. Color"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="qcMeasuredValue">Measured Value</label>
+                            <input
+                                type="number"
+                                id="qcMeasuredValue"
+                                step="0.01"
+                                placeholder="e.g. 7.00"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="qcUnit">Unit</label>
+                            <input
+                                type="text"
+                                id="qcUnit"
+                                placeholder="e.g. pH, %, kg"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="qcSpecification">Specification</label>
+                            <input
+                                type="text"
+                                id="qcSpecification"
+                                placeholder="e.g. Clear / Transparent"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="qcResult">Result</label>
+                            <select id="qcResult" required>
+                                <option value="">Select Result</option>
+                                <option value="PASS">PASS</option>
+                                <option value="FAIL">FAIL</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="qcRemarks">Remarks</label>
+                            <textarea
+                                id="qcRemarks"
+                                rows="3"
+                                placeholder="Optional remarks"
+                            ></textarea>
+                        </div>
+
+                        <div id="qcMessage" class="modal-message"></div>
+
+                        <div class="modal-footer">
+                            <button type="button" id="cancelQcBtn">
+                                Cancel
+                            </button>
+
+                            <button type="submit">
+                                Submit QC Report
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+            <!-- Complete Batch Modal -->
+            <div id="completeBatchModal" class="modal-overlay">
+                <div class="modal-card">
+
+                    <div class="modal-header">
+                        <div>
+                            <h3>Complete Production Batch</h3>
+                            <p>Enter the actual quantity produced by this batch.</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="closeCompleteBatchModal"
+                            class="modal-close"
+                        >
+                            &times;
+                        </button>
+                    </div>
+
+                    <form id="completeBatchForm">
+
+                        <div class="form-field">
+                            <label for="producedQuantity">
+                                Produced Quantity
+                            </label>
+
+                            <input
+                                type="number"
+                                id="producedQuantity"
+                                min="0.01"
+                                step="0.01"
+                                required
+                            >
+                        </div>
+
+                        <div class="modal-footer">
+
+                            <button
+                                type="button"
+                                id="cancelCompleteBatchBtn"
+                            >
+                                Cancel
+                            </button>
+
+                            <button type="submit">
+                                Complete Batch
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+            <!-- ================= MAIN CONTENT ================= -->
 
             <main class="container">
 
@@ -128,6 +362,7 @@
 
                 </section>
 
+
                 <section class="panel">
 
                     <div class="panel-header">
@@ -145,6 +380,34 @@
 
         </div>
 
+    </div>
+
+    <!-- Message Modal -->
+    <div id="messageModal" class="modal-overlay">
+        <div class="modal-card">
+
+            <div class="modal-header">
+                <div>
+                    <h3 id="messageModalTitle">Success</h3>
+                    <p id="messageModalText"></p>
+                </div>
+
+                <button
+                    type="button"
+                    id="closeMessageModal"
+                    class="modal-close"
+                >
+                    &times;
+                </button>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" id="messageOkBtn">
+                    OK
+                </button>
+            </div>
+
+        </div>
     </div>
 
     <script src="auth.js"></script>

@@ -1,26 +1,28 @@
-requireAuth();
-
-const TOKEN = getToken();
-
-const AUTH_HEADERS = {
-    "Authorization": `Bearer ${TOKEN}`
-};
-
 const API_BASE_URL = "http://127.0.0.1:8000";
 
+requireAuth();
+
+const TOKEN = localStorage.getItem("access_token");
+
+const AUTH_HEADERS = {
+    "Authorization": `Bearer ${TOKEN}`,
+    "Content-Type": "application/json"
+};
+
+
+// =========================
+// Load Products
+// =========================
+
 async function loadProducts() {
-
-    const table =
-        document.getElementById("productTable");
-
-    const productCount =
-        document.getElementById("productCount");
+    const table = document.getElementById("productTable");
+    const count = document.getElementById("productCount");
 
     try {
-
         const response = await fetch(
             `${API_BASE_URL}/products/`,
             {
+                method: "GET",
                 headers: AUTH_HEADERS
             }
         );
@@ -31,13 +33,9 @@ async function loadProducts() {
 
         const products = await response.json();
 
-        productCount.textContent =
-            `${products.length} products`;
-
-        table.innerHTML = "";
+        count.textContent = `${products.length} products`;
 
         if (products.length === 0) {
-
             table.innerHTML = `
                 <tr>
                     <td colspan="5">
@@ -45,94 +43,172 @@ async function loadProducts() {
                     </td>
                 </tr>
             `;
-
             return;
         }
 
-
-        for (const product of products) {
-
-            let stock = 0;
-
-            try {
-
-                const inventoryResponse = await fetch(
-                    `${API_BASE_URL}/product-inventory/${product.id}`,
-                    {
-                        headers: AUTH_HEADERS
-                    }
-                );
-
-                if (inventoryResponse.ok) {
-
-                    const inventory =
-                        await inventoryResponse.json();
-
-                    stock = inventory.current_stock;
-                }
-
-            } catch (error) {
-
-                console.error(
-                    "Unable to load product inventory:",
-                    error
-                );
-            }
-
-
-            const row =
-                document.createElement("tr");
-
-            row.innerHTML = `
+        table.innerHTML = products.map(product => `
+            <tr>
+                <td>${product.code}</td>
+                <td>${product.name}</td>
+                <td>${product.unit}</td>
+                <td>0</td>
                 <td>
-                    ${product.code}
-                </td>
-
-                <td>
-                    <strong>${product.name}</strong>
-                </td>
-
-                <td>
-                    ${product.unit}
-                </td>
-
-                <td>
-                    ${stock} ${product.unit}
-                </td>
-
-                <td>
-                    <span class="badge badge-ok">
-                        ACTIVE
+                    <span class="status-badge">
+                        ${product.is_active ? "Active" : "Inactive"}
                     </span>
                 </td>
-            `;
-
-            table.appendChild(row);
-        }
+            </tr>
+        `).join("");
 
     } catch (error) {
-
-        console.error(error);
+        console.error("Load products error:", error);
 
         table.innerHTML = `
             <tr>
                 <td colspan="5">
-                    Unable to load products.
+                    Failed to load products.
                 </td>
             </tr>
         `;
-
-        productCount.textContent = "Error";
     }
 }
 
 
-document
-    .getElementById("refreshBtn")
-    .addEventListener(
-        "click",
-        loadProducts
-    );
+// =========================
+// Modal Controls
+// =========================
+
+function openProductModal() {
+    const modal = document.getElementById("addProductModal");
+
+    if (!modal) {
+        console.error("addProductModal not found");
+        return;
+    }
+
+    modal.classList.add("active");
+}
+
+function closeProductModal() {
+    const modal = document.getElementById("addProductModal");
+    const form = document.getElementById("addProductForm");
+
+    if (modal) {
+        modal.classList.remove("active");
+    }
+
+    if (form) {
+        form.reset();
+    }
+}
 
 
-loadProducts();
+// =========================
+// Add Product
+// =========================
+
+async function addProduct(event) {
+    event.preventDefault();
+
+    console.log("Add Product form submitted");
+
+    const name = document.getElementById("productName").value.trim();
+    const code = document.getElementById("productCode").value.trim();
+    const unit = document.getElementById("productUnit").value.trim();
+    const description = document.getElementById("productDescription").value.trim();
+
+    if (!name || !code || !unit) {
+        alert("Please fill in all required fields.");
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/products/`,
+            {
+                method: "POST",
+                headers: AUTH_HEADERS,
+                body: JSON.stringify({
+                    name: name,
+                    code: code,
+                    unit: unit,
+                    description: description || null
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        console.log("Create product response:", response.status, data);
+
+        if (!response.ok) {
+            throw new Error(
+                data.detail || "Failed to create product"
+            );
+        }
+
+        alert("Product created successfully.");
+
+        closeProductModal();
+        await loadProducts();
+
+    } catch (error) {
+        console.error("Create product error:", error);
+        alert(error.message);
+    }
+}
+
+
+// =========================
+// Page Setup
+// =========================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    console.log("Products page loaded");
+
+    const addButton = document.getElementById("addProductBtn");
+    const closeButton = document.getElementById("closeProductModal");
+    const cancelButton = document.getElementById("cancelProductBtn");
+    const form = document.getElementById("addProductForm");
+    const refreshButton = document.getElementById("refreshBtn");
+    const modal = document.getElementById("addProductModal");
+
+    if (!addButton) {
+        console.error("addProductBtn not found");
+    } else {
+        addButton.addEventListener("click", openProductModal);
+    }
+
+    if (!closeButton) {
+        console.error("closeProductModal not found");
+    } else {
+        closeButton.addEventListener("click", closeProductModal);
+    }
+
+    if (!cancelButton) {
+        console.error("cancelProductBtn not found");
+    } else {
+        cancelButton.addEventListener("click", closeProductModal);
+    }
+
+    if (!form) {
+        console.error("addProductForm not found");
+    } else {
+        form.addEventListener("submit", addProduct);
+    }
+
+    if (refreshButton) {
+        refreshButton.addEventListener("click", loadProducts);
+    }
+
+    if (modal) {
+        modal.addEventListener("click", (event) => {
+            if (event.target === modal) {
+                closeProductModal();
+            }
+        });
+    }
+
+    loadProducts();
+});
